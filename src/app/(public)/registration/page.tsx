@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { CalendarHeart } from "lucide-react";
 import RegistrationForm from "@/components/forms/RegistrationForm";
 import { getActivePrograms } from "@/server/services/program.service";
@@ -36,7 +37,9 @@ export default async function RegistrationPage() {
       </div>
 
       <div className="mt-10 max-w-2xl">
-        <RegistrationForm programs={programCards} />
+        <Suspense fallback={<p>Loading registration form...</p>}>
+          <RegistrationForm programs={programCards} />
+        </Suspense>
       </div>
     </main>
   );

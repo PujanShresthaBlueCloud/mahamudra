@@ -1,9 +1,7 @@
-// THIS IS ONLY DEMO FILE AT THE MOMENT TO BY PASS THE ISSUE
-
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
-import { bookingUpdateSchema } from "@/lib/validation";
+import { messageUpdateSchema } from "@/lib/validation";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { logAdminAction } from "@/lib/audit";
 import { handleApiError, noStore } from "@/lib/api-helpers";
@@ -15,25 +13,25 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
     const { userId, email } = await requireAdmin();
     const { id } = await params;
 
-    const { allowed } = checkRateLimit(`bookings:write:${userId}`);
+    const { allowed } = checkRateLimit(`messages:write:${userId}`);
     if (!allowed) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
 
     const json = await req.json();
-    const parsed = bookingUpdateSchema.safeParse(json);
+    const parsed = messageUpdateSchema.safeParse(json);
     if (!parsed.success) {
       return NextResponse.json({ error: "Invalid input.", details: parsed.error.flatten() }, { status: 400 });
     }
-    const booking = await prisma.registration.update({ where: { id }, data: parsed.data });
+    const message = await prisma.contactMessage.update({ where: { id }, data: parsed.data });
 
     await logAdminAction({
       actorId: userId,
       actorEmail: email,
-      action: "booking.updateStatus",
+      action: "message.updateStatus",
       targetId: id,
-      metadata: { status: parsed.data.status },
+      metadata: { isRead: parsed.data.isRead },
     });
 
-    return noStore(NextResponse.json({ booking }));
+    return noStore(NextResponse.json({ message }));
   } catch (err) {
     return handleApiError(err);
   }
@@ -44,8 +42,11 @@ export async function DELETE(_req: NextRequest, { params }: RouteContext) {
     const { userId, email } = await requireAdmin();
     const { id } = await params;
 
-    await prisma.registration.delete({ where: { id } });
-    await logAdminAction({ actorId: userId, actorEmail: email, action: "registration.delete", targetId: id });
+    const { allowed } = checkRateLimit(`messages:write:${userId}`);
+    if (!allowed) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
+
+    await prisma.contactMessage.delete({ where: { id } });
+    await logAdminAction({ actorId: userId, actorEmail: email, action: "message.delete", targetId: id });
 
     return noStore(NextResponse.json({ success: true }));
   } catch (err) {

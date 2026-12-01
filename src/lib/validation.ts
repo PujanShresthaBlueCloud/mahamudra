@@ -51,5 +51,9 @@ export const bookingUpdateSchema = z.object({
   status: bookingStatusEnum,
 });
 
+export const messageUpdateSchema = z.object({
+  isRead: z.boolean(),
+});
+
 export type ServiceCreateInput = z.infer<typeof serviceCreateSchema>;
 export type ServiceUpdateInput = z.infer<typeof serviceUpdateSchema>;

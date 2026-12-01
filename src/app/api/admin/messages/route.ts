@@ -1,5 +1,3 @@
-// THIS IS ONLY DEMO FILE AT THE MOMENT TO BY PASS THE ISSUE
-
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
@@ -10,15 +8,14 @@ export async function GET() {
   try {
     const { userId } = await requireAdmin();
 
-    const { allowed } = checkRateLimit(`bookings:list:${userId}`);
+    const { allowed } = checkRateLimit(`messages:list:${userId}`);
     if (!allowed) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
 
-    const bookings = await prisma.registration.findMany({
+    const messages = await prisma.contactMessage.findMany({
       orderBy: { createdAt: "desc" },
-      include: { program: { select: { title: true } } },
     });
 
-    return noStore(NextResponse.json({ bookings }));
+    return noStore(NextResponse.json({ messages }));
   } catch (err) {
     return handleApiError(err);
   }
