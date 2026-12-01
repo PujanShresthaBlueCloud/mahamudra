@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MailOpen, Trash2 } from "lucide-react";
+import { Mail, MailOpen, Reply, Send, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 export type MessageRow = {
@@ -22,6 +24,8 @@ export function MessagesTable({ initialMessages }: { initialMessages: MessageRow
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [selected, setSelected] = useState<MessageRow | null>(null);
+  const [replyTo, setReplyTo] = useState<MessageRow | null>(null);
+  const [replyBody, setReplyBody] = useState("");
 
   async function toggleRead(id: string, isRead: boolean) {
     setUpdatingId(id);
@@ -46,6 +50,19 @@ export function MessagesTable({ initialMessages }: { initialMessages: MessageRow
   function openMessage(m: MessageRow) {
     setSelected(m);
     if (!m.isRead) toggleRead(m.id, true);
+  }
+
+  function openReply(m: MessageRow) {
+    setReplyBody("");
+    setReplyTo(m);
+  }
+
+  function sendReply() {
+    if (!replyTo) return;
+    const subject = `Re: ${replyTo.subject}`;
+    const mailto = `mailto:${encodeURIComponent(replyTo.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(replyBody)}`;
+    window.location.href = mailto;
+    setReplyTo(null);
   }
 
   async function deleteMessage(id: string) {
@@ -164,6 +181,38 @@ export function MessagesTable({ initialMessages }: { initialMessages: MessageRow
                 <Trash2 className="h-3.5 w-3.5" />
                 {deletingId === selected.id ? "Deleting…" : "Delete"}
               </button>
+              <Button type="button" size="sm" onClick={() => openReply(selected)}>
+                <Reply className="mr-1.5 h-3.5 w-3.5" />
+                Reply
+              </Button>
+            </DialogFooter>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+
+    <Dialog open={!!replyTo} onOpenChange={(open) => !open && setReplyTo(null)}>
+      <DialogContent>
+        {replyTo && (
+          <>
+            <DialogHeader>
+              <DialogTitle>Reply to {replyTo.name}</DialogTitle>
+              <DialogDescription>
+                {replyTo.email} · Re: {replyTo.subject}
+              </DialogDescription>
+            </DialogHeader>
+            <Textarea
+              autoFocus
+              rows={6}
+              placeholder="Type your reply…"
+              value={replyBody}
+              onChange={(e) => setReplyBody(e.target.value)}
+            />
+            <DialogFooter>
+              <Button type="button" onClick={sendReply} disabled={!replyBody.trim()}>
+                <Send className="mr-1.5 h-3.5 w-3.5" />
+                Send
+              </Button>
             </DialogFooter>
           </>
         )}
