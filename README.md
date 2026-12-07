@@ -641,6 +641,7 @@ Found while documenting the code. These are not yet fixed:
 
 ## Further reading
 
+- [`docs/GO_LIVE_MAHAMUDRA_COM.md`](docs/GO_LIVE_MAHAMUDRA_COM.md): step-by-step guide to replacing the WordPress site at mahamudra.com with this app
 - `ADMIN_README.md`: original admin/CRM setup notes
 - [Next.js App Router docs](https://nextjs.org/docs/app)
 - [Prisma docs](https://www.prisma.io/docs)
