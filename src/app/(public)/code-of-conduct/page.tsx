@@ -1,4 +1,5 @@
 import { ShieldCheck, HeartHandshake, VolumeX, Ban } from "lucide-react";
+import { ReadMore } from "@/components/ui/ReadMore";
 
 export const metadata = {
   title: "Code of Conduct — Mahamudra",
@@ -43,11 +44,10 @@ export default function CodeOfConductPage() {
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-pine/10">
               <item.icon className="h-5 w-5 text-pine" />
             </span>
-            <div>
-              <h3 className="font-display text-lg text-ink">{item.title}</h3>
-              <p className="mt-2 font-body text-sm leading-relaxed text-ink-soft">
-                {item.body}
-              </p>
+            <div className="flex-1">
+              <ReadMore title={<h3 className="font-display text-lg text-ink">{item.title}</h3>}>
+                <p className="mt-2 font-body text-sm leading-relaxed text-ink-soft">{item.body}</p>
+              </ReadMore>
             </div>
           </div>
         ))}

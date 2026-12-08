@@ -2,6 +2,7 @@ import { CalendarCheck, Flower2, Mail, HeartHandshake } from "lucide-react";
 import { Topbar } from "@/components/admin/Topbar";
 import { StatCard } from "@/components/admin/StatCard";
 import { prisma } from "@/lib/db";
+import Link from "next/link";
 
 export default async function AdminDashboardPage() {
   // Server components can query Prisma directly — no API round-trip
@@ -18,10 +19,18 @@ export default async function AdminDashboardPage() {
       <Topbar title="Dashboard" />
       <main className="flex-1 space-y-6 p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard label="Published services" value={serviceCount} icon={Flower2} />
-          <StatCard label="Pending bookings" value={pendingBookings} icon={CalendarCheck} hint="Needs review" />
-          <StatCard label="Unread messages" value={unreadMessages} icon={Mail} />
-          <StatCard label="Total contributions" value={contributionCount} icon={HeartHandshake} />
+          <Link href="/admin/services">
+            <StatCard label="Published programs" value={serviceCount} icon={Flower2} />
+          </Link>
+          <Link href="/admin/bookings">
+            <StatCard label="Pending registrations" value={pendingBookings} icon={CalendarCheck} hint="" />
+          </Link>
+          <Link href="/admin/messages">
+            <StatCard label="Unread messages" value={unreadMessages} icon={Mail} />
+          </Link>
+          <Link href="/admin/contributions">
+            <StatCard label="Total contributions" value={contributionCount} icon={HeartHandshake} />
+          </Link>
         </div>
       </main>
     </>
