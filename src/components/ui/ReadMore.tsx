@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 export function ReadMore({
   title,
   children,
-  closedLabel = "Read more",
-  openLabel = "Show less",
+  closedLabel = "",
+  openLabel = "",
   className,
 }: {
   title?: ReactNode;
@@ -34,7 +34,7 @@ export function ReadMore({
   return (
     <div className={className}>
       {title ? (
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           {title}
           {trigger}
         </div>
