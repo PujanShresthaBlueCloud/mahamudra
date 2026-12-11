@@ -1,4 +1,18 @@
-import { ShieldCheck, HeartHandshake, VolumeX, Ban } from "lucide-react";
+import {
+  ScrollText,
+  VolumeX,
+  HeartHandshake,
+  Ban,
+  MessageCircleQuestion,
+  SeparatorVertical,
+  ListChecks,
+  UtensilsCrossed,
+  CameraOff,
+  PersonStanding,
+  Gem,
+  PhoneOff,
+  Music,
+} from "lucide-react";
 import { ReadMore } from "@/components/ui/ReadMore";
 
 export const metadata = {
@@ -7,7 +21,7 @@ export const metadata = {
 
 const PRINCIPLES = [
   {
-    icon: Ban,
+    icon: ScrollText,
     title: "The Precepts",
     body: (
       <>
@@ -38,22 +52,22 @@ const PRINCIPLES = [
     body: "Students must declare themselves willing to comply fully and for the duration of the course with the teacher’s guidance and instructions; that is, to observe the discipline and to meditate exactly as the teacher asks, without ignoring any part of the instructions, nor adding anything to them. This acceptance should be one of discrimination and understanding, not blind submission. Only with an attitude of trust can a student work diligently and thoroughly. Such confidence in the teacher and the technique is essential for success in meditation.",
   },
   {
-    icon: ShieldCheck,
+    icon: Ban,
     title: "Other Techniques, Rites, and Forms of Worship",
     body: "During the course it is absolutely essential that all forms of prayer, worship, or religious ceremony — fasting, burning incense, counting beads, reciting mantras, singing and dancing, etc. — be discontinued. All other meditation techniques and healing or spiritual practices should also be suspended. This is not to condemn any other technique or practice, but to give a fair trial to the technique of Mahamudra in its purity.Students are strongly advised that deliberately mixing other techniques of meditation with Mahamudra will impede and even reverse their progress. Despite repeated warnings by the teacher, there have been cases in the past where students have intentionally mixed this technique with a ritual or another practice, and have done themselves a great disservice. Any doubts or confusion which may arise should always be clarified by meeting with the teacher.",
   },
   {
-    icon: Ban,
+    icon: MessageCircleQuestion,
     title: "Interviews With the Teacher",
     body: "Questions may also be asked in between 9:00 pm and 9:30 pm in the meditation hall. The interview and question times are for clarifying the technique and for questions arising from the evening discourses.",
   },
   {
-    icon: Ban,
+    icon: SeparatorVertical,
     title: "Separation of Men and Women",
     body: "Complete segregation of men and women is to be maintained during the 10-day program. Couples, married or otherwise, should not contact each other in any way during the course. The same applies to friends, members of the same family, etc.",
   },
   {
-    icon: Ban,
+    icon: ListChecks,
     title: "General Guidelines",
     body:(
       <>
@@ -70,7 +84,7 @@ const PRINCIPLES = [
     ) 
   },
   {
-    icon: ShieldCheck,
+    icon: UtensilsCrossed,
     title: "Food & Accommodation Regulations during the stay",
     body: (
       <>
@@ -84,27 +98,27 @@ const PRINCIPLES = [
     )
   },
   {
-    icon: ShieldCheck,
+    icon: CameraOff,
     title: "Recording Devices and Cameras",
     body: "These may not be used except with the express permission of the teacher."
   },
   {
-    icon: ShieldCheck,
+    icon: PersonStanding,
     title: "Yoga and Physical Exercise",
     body: "Although physical yoga and other exercises are compatible with Mahamudra, they should be suspended during the course because proper secluded facilities are not available at the course site. Jogging is also not permitted. Students may exercise during rest periods by walking in the designated areas."
   },
   {
-    icon: ShieldCheck,
+    icon: Gem,
     title: "Religious Objects, Rosaries, Crystals, Talismans",
     body: "No such items should be brought to the course site. If brought inadvertently they should be deposited with the management for the duration of the course."
   },
 {
-    icon: ShieldCheck,
+    icon: PhoneOff,
     title: "Outside Contacts",
     body: "Students must remain within the course boundaries throughout the course. They may leave only with the specific consent of the teacher. No outside communications is allowed before the course ends. This includes letters, phone calls and visitors. Cell phones, pagers, and other electronic devices must be deposited with the management until the course ends. In case of an emergency, a friend or relative may contact the management."
 },
 {
-    icon: ShieldCheck,
+    icon: Music,
     title: "Music, Reading and Writing",
     body: "The playing of musical instruments, radios, etc. is not permitted. No reading or writing materials should be brought to the course. Students should not distract themselves by taking notes. The restriction on reading and writing is to emphasize the strictly practical nature of this meditation."
 },
