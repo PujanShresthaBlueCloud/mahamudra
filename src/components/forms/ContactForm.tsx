@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { Loader2, CheckCircle2 } from "lucide-react";
 import { contactSchema } from "@/lib/validation";
 import { cn } from "@/lib/utils";
+import { useRecaptcha } from "@/lib/useRecaptcha";
 
 type Status = "idle" | "submitting" | "success" | "error";
 type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
@@ -12,6 +13,7 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState<string | null>(null);
+  const { execute: executeRecaptcha } = useRecaptcha();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,10 +43,11 @@ export default function ContactForm() {
     setStatus("submitting");
 
     try {
+      const recaptchaToken = await executeRecaptcha("contact");
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify({ ...parsed.data, recaptchaToken }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
@@ -136,6 +139,18 @@ export default function ContactForm() {
           {serverError}
         </p>
       )}
+
+      <p className="mt-4 font-body text-[11px] leading-relaxed text-ink-soft/70">
+        This site is protected by reCAPTCHA and the Google{" "}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer" className="underline">
+          Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a href="https://policies.google.com/terms" target="_blank" rel="noreferrer" className="underline">
+          Terms of Service
+        </a>{" "}
+        apply.
+      </p>
     </form>
   );
 }

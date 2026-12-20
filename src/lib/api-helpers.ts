@@ -22,6 +22,9 @@ export function handleApiError(err: unknown) {
     if (err.code === "P2025") {
       return NextResponse.json({ error: "Record not found." }, { status: 404 });
     }
+    if (err.code === "P2003") {
+      return NextResponse.json({ error: "That reference no longer exists." }, { status: 409 });
+    }
   }
 
   console.error("Unhandled API error:", err);

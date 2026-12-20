@@ -26,10 +26,10 @@ export default function HeroSection() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/about-us"
+              href="/code-of-conduct"
               className="font-body text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
             >
-              Learn about our practice
+              Code of conduct 
             </Link>
           </div>
         </div>
@@ -38,7 +38,7 @@ export default function HeroSection() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-xl2">
             <Image
               src="/images/guru_smile.jpg"
-              alt="A meditation hall at dawn, prayer flags visible through an open doorway"
+              alt="H.E Chogyal Rinpoche"
               fill
               sizes="(min-width: 1024px) 40vw, 90vw"
               className="object-cover"

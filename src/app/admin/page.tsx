@@ -7,12 +7,16 @@ import Link from "next/link";
 export default async function AdminDashboardPage() {
   // Server components can query Prisma directly — no API round-trip
   // needed for read-only data used only within this page.
-  const [serviceCount, pendingBookings, unreadMessages, contributionCount] = await Promise.all([
+  const [serviceCount, pendingBookings, unreadMessages, contributionTotal] = await Promise.all([
     prisma.program.count({ where: { isActive: true } }),
     prisma.registration.count({ where: { status: "PENDING" } }),
     prisma.contactMessage.count({ where: { isRead: false } }),
-    prisma.contribution?.count(),
+    prisma.contribution.aggregate({ _sum: { amount: true } }),
   ]);
+
+  const totalContributions = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(
+    contributionTotal._sum.amount?.toNumber() ?? 0
+  );
 
   return (
     <>
@@ -29,7 +33,7 @@ export default async function AdminDashboardPage() {
             <StatCard label="Unread messages" value={unreadMessages} icon={Mail} />
           </Link>
           <Link href="/admin/contributions">
-            <StatCard label="Total contributions" value={contributionCount} icon={HeartHandshake} />
+            <StatCard label="Total contributions" value={totalContributions} icon={HeartHandshake} />
           </Link>
         </div>
       </main>

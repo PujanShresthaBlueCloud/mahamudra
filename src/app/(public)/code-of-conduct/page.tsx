@@ -1,18 +1,4 @@
-import {
-  ScrollText,
-  VolumeX,
-  HeartHandshake,
-  Ban,
-  MessageCircleQuestion,
-  SeparatorVertical,
-  ListChecks,
-  UtensilsCrossed,
-  CameraOff,
-  PersonStanding,
-  Gem,
-  PhoneOff,
-  Music,
-} from "lucide-react";
+import { ShieldCheck, HeartHandshake, VolumeX, Ban } from "lucide-react";
 import { ReadMore } from "@/components/ui/ReadMore";
 
 export const metadata = {
@@ -21,7 +7,7 @@ export const metadata = {
 
 const PRINCIPLES = [
   {
-    icon: ScrollText,
+    icon: Ban,
     title: "The Precepts",
     body: (
       <>
@@ -52,22 +38,22 @@ const PRINCIPLES = [
     body: "Students must declare themselves willing to comply fully and for the duration of the course with the teacher’s guidance and instructions; that is, to observe the discipline and to meditate exactly as the teacher asks, without ignoring any part of the instructions, nor adding anything to them. This acceptance should be one of discrimination and understanding, not blind submission. Only with an attitude of trust can a student work diligently and thoroughly. Such confidence in the teacher and the technique is essential for success in meditation.",
   },
   {
-    icon: Ban,
+    icon: ShieldCheck,
     title: "Other Techniques, Rites, and Forms of Worship",
     body: "During the course it is absolutely essential that all forms of prayer, worship, or religious ceremony — fasting, burning incense, counting beads, reciting mantras, singing and dancing, etc. — be discontinued. All other meditation techniques and healing or spiritual practices should also be suspended. This is not to condemn any other technique or practice, but to give a fair trial to the technique of Mahamudra in its purity.Students are strongly advised that deliberately mixing other techniques of meditation with Mahamudra will impede and even reverse their progress. Despite repeated warnings by the teacher, there have been cases in the past where students have intentionally mixed this technique with a ritual or another practice, and have done themselves a great disservice. Any doubts or confusion which may arise should always be clarified by meeting with the teacher.",
   },
   {
-    icon: MessageCircleQuestion,
+    icon: Ban,
     title: "Interviews With the Teacher",
     body: "Questions may also be asked in between 9:00 pm and 9:30 pm in the meditation hall. The interview and question times are for clarifying the technique and for questions arising from the evening discourses.",
   },
   {
-    icon: SeparatorVertical,
+    icon: Ban,
     title: "Separation of Men and Women",
     body: "Complete segregation of men and women is to be maintained during the 10-day program. Couples, married or otherwise, should not contact each other in any way during the course. The same applies to friends, members of the same family, etc.",
   },
   {
-    icon: ListChecks,
+    icon: Ban,
     title: "General Guidelines",
     body:(
       <>
@@ -84,7 +70,7 @@ const PRINCIPLES = [
     ) 
   },
   {
-    icon: UtensilsCrossed,
+    icon: ShieldCheck,
     title: "Food & Accommodation Regulations during the stay",
     body: (
       <>
@@ -98,27 +84,27 @@ const PRINCIPLES = [
     )
   },
   {
-    icon: CameraOff,
+    icon: ShieldCheck,
     title: "Recording Devices and Cameras",
     body: "These may not be used except with the express permission of the teacher."
   },
   {
-    icon: PersonStanding,
+    icon: ShieldCheck,
     title: "Yoga and Physical Exercise",
     body: "Although physical yoga and other exercises are compatible with Mahamudra, they should be suspended during the course because proper secluded facilities are not available at the course site. Jogging is also not permitted. Students may exercise during rest periods by walking in the designated areas."
   },
   {
-    icon: Gem,
+    icon: ShieldCheck,
     title: "Religious Objects, Rosaries, Crystals, Talismans",
     body: "No such items should be brought to the course site. If brought inadvertently they should be deposited with the management for the duration of the course."
   },
 {
-    icon: PhoneOff,
+    icon: ShieldCheck,
     title: "Outside Contacts",
     body: "Students must remain within the course boundaries throughout the course. They may leave only with the specific consent of the teacher. No outside communications is allowed before the course ends. This includes letters, phone calls and visitors. Cell phones, pagers, and other electronic devices must be deposited with the management until the course ends. In case of an emergency, a friend or relative may contact the management."
 },
 {
-    icon: Music,
+    icon: ShieldCheck,
     title: "Music, Reading and Writing",
     body: "The playing of musical instruments, radios, etc. is not permitted. No reading or writing materials should be brought to the course. Students should not distract themselves by taking notes. The restriction on reading and writing is to emphasize the strictly practical nature of this meditation."
 },
@@ -134,30 +120,20 @@ export default function CodeOfConductPage() {
         The Mahamudra program is **NOT** available online. You need to be physically present at the location for 10 days. The program runs from 15th to 25th of the active month. Once you join in, you must follow several codes of conduct during your stay as mentioned below.
       </p>
 
-      <div className="mt-12 grid items-start gap-8 sm:grid-cols-2">
+      <div className="mt-12 grid gap-8 sm:grid-cols-2">
         {PRINCIPLES.map((item) => (
-          <div key={item.title} className="rounded-xl2 border border-line bg-white p-3">
-            <ReadMore
-              title={
-                <div className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-pine/10">
-                    <item.icon className="h-5 w-5 text-pine" />
-                  </span>
-                  <h3 className="font-display text-lg text-ink">{item.title}</h3>
-                </div>
-              }
-            >
-              <p className="mt-2 pl-[3.75rem] font-body text-sm leading-relaxed text-ink-soft">{item.body}</p>
-            </ReadMore>
+          <div key={item.title} className="flex gap-4 rounded-xl2 border border-line bg-white p-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-pine/10">
+              <item.icon className="h-5 w-5 text-pine" />
+            </span>
+            <div className="flex-1">
+              <ReadMore title={<h3 className="font-display text-lg text-ink">{item.title}</h3>}>
+                <p className="mt-2 font-body text-sm leading-relaxed text-ink-soft">{item.body}</p>
+              </ReadMore>
+            </div>
           </div>
         ))}
       </div>
-
-      <p className="mt-10 max-w-2xl font-body text-sm leading-relaxed text-ink-soft">
-        Teachers reserve the right to ask a student to leave a program, without
-        refund, if these principles are broken in a way that affects other
-        students&apos; practice.
-      </p>
     </main>
   );
 }

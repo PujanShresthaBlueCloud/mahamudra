@@ -42,6 +42,9 @@ export async function DELETE(_req: NextRequest, { params }: RouteContext) {
     const { userId, email } = await requireAdmin();
     const { id } = await params;
 
+    const { allowed } = checkRateLimit(`bookings:write:${userId}`);
+    if (!allowed) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
+
     await prisma.registration.delete({ where: { id } });
     await logAdminAction({ actorId: userId, actorEmail: email, action: "registration.delete", targetId: id });
 

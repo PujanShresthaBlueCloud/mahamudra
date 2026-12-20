@@ -6,6 +6,7 @@ import { registrationSchema } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 import type { ProgramCardData } from "@/types";
 import { useSearchParams } from "next/navigation";
+import { useRecaptcha } from "@/lib/useRecaptcha";
 
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -15,6 +16,7 @@ export default function RegistrationForm({ programs }: { programs: ProgramCardDa
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState<string | null>(null);
+  const { execute: executeRecaptcha } = useRecaptcha();
   const searchParams = useSearchParams();
   const course = searchParams.get("course");
 const mahamudraPrograms = ["1st 10 days mahamudra", "2nd 10 days mahamudra", "3rd 10 days mahamudra"]
@@ -50,10 +52,11 @@ const mahamudraPrograms = ["1st 10 days mahamudra", "2nd 10 days mahamudra", "3r
     setStatus("submitting");
 
     try {
+      const recaptchaToken = await executeRecaptcha("register");
       const res = await fetch("/api/registrations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify({ ...parsed.data, recaptchaToken }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
@@ -210,6 +213,18 @@ const mahamudraPrograms = ["1st 10 days mahamudra", "2nd 10 days mahamudra", "3r
           {serverError}
         </p>
       )}
+
+      <p className="mt-4 font-body text-[11px] leading-relaxed text-ink-soft/70">
+        This site is protected by reCAPTCHA and the Google{" "}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer" className="underline">
+          Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a href="https://policies.google.com/terms" target="_blank" rel="noreferrer" className="underline">
+          Terms of Service
+        </a>{" "}
+        apply.
+      </p>
     </form>
   );
 }

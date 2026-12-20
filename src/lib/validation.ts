@@ -3,7 +3,11 @@ import { z } from "zod";
 export const registrationSchema = z.object({
   fullName: z.string().min(2, "Enter your full name."),
   email: z.string().email("Enter a valid email address."),
+  age: z.number().int().min(1).max(120).optional(),
+  gender: z.enum(["male", "female", "other"]).optional(),
   phone: z.string().optional(),
+  address: z.string().optional(),
+  profession: z.string().optional(),
   programId: z.string().optional(),
   message: z.string().optional(),
 });
@@ -55,5 +59,17 @@ export const messageUpdateSchema = z.object({
   isRead: z.boolean(),
 });
 
+export const contributionCreateSchema = z.object({
+  name: z.string().trim().min(2, "Enter a name.").max(120),
+  email: z.string().trim().email("Enter a valid email address."),
+  amount: z.number().positive("Amount must be greater than zero.").max(1_000_000),
+  message: z.string().trim().max(2000).optional(),
+});
+
+// Same as create, but every field optional (PATCH semantics).
+export const contributionUpdateSchema = contributionCreateSchema.partial();
+
 export type ServiceCreateInput = z.infer<typeof serviceCreateSchema>;
 export type ServiceUpdateInput = z.infer<typeof serviceUpdateSchema>;
+export type ContributionCreateInput = z.infer<typeof contributionCreateSchema>;
+export type ContributionUpdateInput = z.infer<typeof contributionUpdateSchema>;

@@ -1,4 +1,6 @@
 import HeroSection from "@/components/home/HeroSection";
+import IntroSection from "@/components/home/IntroSection";
+import CtaSection from "@/components/home/CtaSection";
 import ProgramsCarousel from "@/components/home/ProgramsCarousel";
 import TeachersCarousel from "@/components/home/TeachersCarousel";
 import TestimonialsCarousel from "@/components/home/TestimonialsCarousel";
@@ -49,6 +51,8 @@ export default async function HomePage() {
   return (
     <main>
       <HeroSection />
+      <IntroSection />
+      <CtaSection />
       <ProgramsCarousel programs={programCards} />
       <TeachersCarousel teachers={teacherCards} />
       <TestimonialsCarousel testimonials={testimonialCards} />

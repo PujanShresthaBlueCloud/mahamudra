@@ -1,15 +1,6 @@
-import { PrismaClient } from "@prisma/client";
-
-// Prevents exhausting database connections in development, where Next.js
-// hot-reloads modules but Node keeps the old module instances around.
-// This file is the ONLY place PrismaClient should be instantiated.
-// Nothing in src/components or src/app should import "@prisma/client"
-// directly — always go through src/server/services/*.
-
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
-
-export const prisma = globalForPrisma.prisma ?? new PrismaClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+// Re-exports the single PrismaClient instance from @/lib/db. Having two
+// separate `new PrismaClient()` call sites risked two live connection
+// pools in the same process (they only happened to collapse into one via
+// shared globalThis caching if @/lib/db's module initialized first) — now
+// there is exactly one instantiation, in @/lib/db.
+export { prisma } from "@/lib/db";
