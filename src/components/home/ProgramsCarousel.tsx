@@ -21,7 +21,7 @@ export default function ProgramsCarousel({ programs }: { programs: ProgramCardDa
     <section className="mx-auto max-w-content px-6 py-16 lg:px-10 lg:py-20">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
-          eyebrow="Upcoming programs"
+          eyebrow="Upcoming programs in Mahamudra hall"
           title="Retreats worth planning around"
           description="Each program runs in small groups with daily one-to-one guidance."
         />

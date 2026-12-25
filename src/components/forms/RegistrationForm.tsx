@@ -19,7 +19,9 @@ export default function RegistrationForm({ programs }: { programs: ProgramCardDa
   const { execute: executeRecaptcha } = useRecaptcha();
   const searchParams = useSearchParams();
   const course = searchParams.get("course");
+  const isVolunteer = course === "volunteer";
 const mahamudraPrograms = ["1st 10 days mahamudra", "2nd 10 days mahamudra", "3rd 10 days mahamudra"]
+  const volunteerOptions = ["Kitchen", "Transportation", "Others"];
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -156,9 +158,17 @@ const mahamudraPrograms = ["1st 10 days mahamudra", "2nd 10 days mahamudra", "3r
           />
         </Field>
 
-        <Field label="Program" htmlFor="programId">
-          {course &&
-            course === "mahamudra" ? (
+        <Field label={isVolunteer ? "Volunteer for" : "Program"} htmlFor="programId">
+          {isVolunteer ? (
+            <select id="programId" name="programId" defaultValue="" className={inputClass(false)}>
+              <option value="">Please select an area</option>
+              {volunteerOptions.map((v) => (
+                <option value={v} key={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          ) : !course || course === "mahamudra" ? (
               <select id="programId" name="programId" defaultValue="" className={inputClass(false)}>
                 <option value="">Please select a program</option>
                 {mahamudraPrograms.map((p) => (
